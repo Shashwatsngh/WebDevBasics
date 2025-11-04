@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EchoSpace - Edit Your Post</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div class="bg-zinc-900 p-10 min-h-screen text-white">
+      <div class="flex justify-between">
+        <div class="flex items-center gap-3">
+          <!-- Logo -->
+          <a href="/profile">
+            <div class="flex items-center mb-5 justify-center">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="64"
+                height="64"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-message-circle-more-icon lucide-message-circle-more"
+              >
+                <path
+                  d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+                />
+                <path d="M8 12h.01" />
+                <path d="M12 12h.01" />
+                <path d="M16 12h.01" />
+              </svg>
+            </div>
+          </a>
+          <h1 class="mb-3 text-3xl font-semibold font-hevetica">Edit Post</h1>
+        </div>
+        <div class="flex gap-4 items-center justify-center">
+          <!-- Action Buttons -->
+          <!-- Home -->
+          <a href="/profile">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="50"
+              height="50"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-house-icon lucide-house hover:text-zinc-500 transition"
+            >
+              <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+              <path
+                d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+              />
+            </svg>
+          </a>
+
+          <!-- Settings -->
+          <a href="/settings/<%= post.author._id %>">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="50"
+              height="50"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-settings-icon lucide-settings text-white hover:text-gray-400 transition"
+            >
+              <path
+                d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+              />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </a>
+          <!-- Back Button -->
+          <button
+            onclick="window.history.back()"
+            class="text-lg text-white px-2 py-2 rounded-md transition"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="50"
+              height="50"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-arrow-big-left-icon lucide-arrow-big-left text-white hover:text-gray-400 transition"
+            >
+              <path
+                d="M13 9a1 1 0 0 1-1-1V5.061a1 1 0 0 0-1.811-.75l-6.835 6.836a1.207 1.207 0 0 0 0 1.707l6.835 6.835a1 1 0 0 0 1.811-.75V16a1 1 0 0 1 1-1h6a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1z"
+              />
+            </svg>
+          </button>
+
+          <!-- Logout -->
+          <a
+            href="/logout"
+            class="bg-red-600 text-white px-4 py-2 rounded-md h-10 flex items-center justify-center hover:bg-red-700 transition w-20"
+          >
+            Logout
+          </a>
+        </div>
+      </div>
+
+      <form
+        class="flex flex-col gap-2 p-2 justify-center items-center w-100 mb-5"
+        action="/edit/<%= post._id %>"
+        method="post"
+      >
+        <input
+          class="bg-zinc-700 w-100 p-2 rounded-md"
+          type="text"
+          name="title"
+          value="<%= post.title %>"
+          required
+        />
+        <textarea
+          class="bg-zinc-700 resize-none w-100 h-40 p-2 rounded-md"
+          name="content"
+          required
+        >
+<%= post.content %></textarea
+        >
+        <button class="bg-blue-500 w-40 p-2 rounded" type="submit">
+          Update Post
+        </button>
+      </form>
+    </div>
+  </body>
+</html>

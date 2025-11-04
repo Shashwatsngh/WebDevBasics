@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EchoSpace - <%= user.username %>'s Posts</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+      /* Smooth expand animation for posts */
+      .expandable {
+        max-height: 200px;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+      }
+      .expanded {
+        max-height: 1000px;
+      }
+    </style>
+  </head>
+
+  <body class="bg-zinc-900 text-white min-h-screen p-10">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-10">
+      <!-- Logo -->
+      <a href="/profile">
+        
+        <div class="flex items-center mb-5 justify-center">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="64"
+            height="64"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-message-circle-more-icon lucide-message-circle-more"
+          >
+            <path
+              d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+            />
+            <path d="M8 12h.01" />
+            <path d="M12 12h.01" />
+            <path d="M16 12h.01" />
+          </svg>
+        </div>
+      </a>
+      <!-- Profile Info -->
+      <div class="flex items-center gap-5 flex-wrap">
+        <img
+          src="<%= user.image %>"
+          alt="Profile Image"
+          class="w-24 h-24 rounded-full object-cover border-white"
+        />
+
+        <h1 class="text-3xl font-semibold font-helvetica mr-6">
+          <%= user.username.split(" ")[0] %>
+        </h1>
+
+        <% if (user._id.toString() !== loggedInUserId) { %>
+        <a href="/follow/<%= user._id %>" class="ml-2">
+          <h1
+            class="text-xl font-semibold bg-blue-500 p-2 rounded hover:bg-blue-600 transition"
+          >
+            <% if (isFollowing) { %> Unfollow <% } else { %> Follow <% } %>
+          </h1>
+        </a>
+        <% } %>
+
+        <!-- Posts count -->
+        <div class="flex items-center gap-2">
+          <span class="font-semibold">Posts:</span>
+          <span><%= user.posts.length %></span>
+        </div>
+
+        <!-- Followers Dropdown -->
+        <div class="relative">
+          <button
+            onclick="toggleDropdown('followersDropdown')"
+            class="font-semibold hover:text-blue-400 transition"
+          >
+            Followers: <%= user.followers.length %>
+          </button>
+
+          <div
+            id="followersDropdown"
+            class="hidden absolute bg-zinc-800 border border-zinc-700 rounded-md mt-2 p-3 w-60 shadow-lg max-h-60 overflow-y-auto z-50"
+          >
+            <% if (user.followers.length === 0) { %>
+            <p class="text-gray-400 text-sm">No followers yet</p>
+            <% } else { %> <% user.followers.forEach(f => { %>
+            <div class="flex items-center gap-3 mb-2">
+              <img
+                src="<%= f.image %>"
+                class="w-8 h-8 rounded-full object-cover"
+              />
+              <a href="/postsOf/<%= f._id %>" class="hover:text-blue-400">
+                <%= f.username.split(" ")[0] %>
+              </a>
+            </div>
+            <% }) %> <% } %>
+          </div>
+        </div>
+
+        <!-- Following Dropdown -->
+        <div class="relative">
+          <button
+            onclick="toggleDropdown('followingDropdown')"
+            class="font-semibold hover:text-blue-400 transition"
+          >
+            Following: <%= user.following.length %>
+          </button>
+
+          <div
+            id="followingDropdown"
+            class="hidden absolute bg-zinc-800 border border-zinc-700 rounded-md mt-2 p-3 w-60 shadow-lg max-h-60 overflow-y-auto z-50"
+          >
+            <% if (user.following.length === 0) { %>
+            <p class="text-gray-400 text-sm">Not following anyone</p>
+            <% } else { %> <% user.following.forEach(f => { %>
+            <div class="flex items-center gap-3 mb-2">
+              <img
+                src="<%= f.image %>"
+                class="w-8 h-8 rounded-full object-cover"
+              />
+              <a href="/postsOf/<%= f._id %>" class="hover:text-blue-400">
+                <%= f.username.split(" ")[0] %>
+              </a>
+            </div>
+            <% }) %> <% } %>
+          </div>
+        </div>
+
+        <!-- Search -->
+        <div class="mx-6 flex items-center gap-2">
+          <form action="/searchPostsOfAUser/<%= user._id %>" method="post">
+            <input
+              type="text"
+              name="query"
+              placeholder="Search..."
+              class="bg-zinc-700 p-2 rounded-md w-60"
+            />
+          </form>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+       <!-- Home -->
+      <div class="flex gap-3 items-center justify-center">
+        <a
+          href="/profile"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="50"
+            height="50"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-house-icon lucide-house hover:text-zinc-500 transition"
+          >
+            <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+            <path
+              d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+            />
+          </svg>
+        </a>
+
+        <!-- Back -->
+        <button
+          onclick="window.history.back()"
+          class=" text-white px-2 py-2 rounded-md  transition"
+        >
+        
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="50"
+          height="50"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="lucide lucide-arrow-big-left-icon lucide-arrow-big-left text-white hover:text-gray-400 transition"
+        >
+          <path
+            d="M13 9a1 1 0 0 1-1-1V5.061a1 1 0 0 0-1.811-.75l-6.835 6.836a1.207 1.207 0 0 0 0 1.707l6.835 6.835a1 1 0 0 0 1.811-.75V16a1 1 0 0 1 1-1h6a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1z"
+          />
+        </svg>
+        </button>
+        <a
+          href="/logout"
+          class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition w-20 h-10"
+        >
+          Logout
+        </a>
+      </div>
+    </div>
+
+    <!-- Posts Section -->
+    <h2 class="text-2xl font-semibold mb-3">Posts:</h2>
+
+    <% if (posts.length === 0) { %>
+    <p>No posts yet.</p>
+    <% } else { %>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <% posts.reverse().forEach((post, index) => { %>
+      <div
+        class="postContainer bg-zinc-800 p-4 rounded-md min-h-[250px] flex flex-col justify-between hover:shadow-lg hover:shadow-zinc-700/40 transition-shadow duration-300"
+      >
+        <!-- Post Body -->
+        <div>
+          <h3 class="text-xl mb-2 font-bold"><%= post.title %></h3>
+          <p
+            id="postContent-<%= index %>"
+            class="postContent expandable text-gray-200 mb-3"
+            data-content="<%= post.content %>"
+          ></p>
+          <p class="text-sm text-gray-400">
+            Posted on: <%= post.createdAt.toLocaleDateString() %>
+          </p>
+          <a
+            href="/postsOf/<%= post.author._id %>"
+            class="flex items-center mt-2 gap-2"
+          >
+            <img
+              src="<%= post.author.image %>"
+              class="w-10 h-10 rounded-full object-cover"
+            />
+            <span><%= post.author.username.split(" ")[0] %></span>
+          </a>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex justify-between items-center mt-3">
+          <% if (post.author._id.toString() === loggedInUserId) { %>
+          <a href="/edit/<%= post._id %>" class="text-blue-500 hover:underline">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-pencil-icon"
+            >
+              <path
+                d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+              />
+              <path d="m15 5 4 4" />
+            </svg>
+          </a>
+          <a
+            href="/delete/<%= post._id %>"
+            class="text-red-500 hover:underline"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-trash-icon"
+            >
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+              <path d="M3 6h18" />
+              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            </svg>
+          </a>
+          <% } %>
+          <a
+            href="/like/<%= post._id %>"
+            class="text-green-500 flex items-center gap-1"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-thumbs-up-icon"
+            >
+              <path d="M7 10v12" />
+              <path
+                d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"
+              />
+            </svg>
+            <span><%= post.likes.length %></span>
+          </a>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+
+    <!-- JS: Dropdown + Read More -->
+    <script>
+      // Followers/Following dropdown toggle
+      function toggleDropdown(id) {
+        const dropdown = document.getElementById(id);
+        const isVisible = !dropdown.classList.contains("hidden");
+
+        document
+          .querySelectorAll("[id$='Dropdown']")
+          .forEach((el) => el.classList.add("hidden"));
+        if (!isVisible) dropdown.classList.remove("hidden");
+      }
+
+      // Close dropdown when clicking outside
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".relative")) {
+          document
+            .querySelectorAll("[id$='Dropdown']")
+            .forEach((el) => el.classList.add("hidden"));
+        }
+      });
+
+      // Read More logic
+      document.querySelectorAll(".postContent").forEach((p, i) => {
+        const fullText = p.getAttribute("data-content");
+        const maxLength = 150;
+        if (fullText.length > maxLength) {
+          const truncated = fullText.substring(0, maxLength) + "...";
+          p.textContent = truncated;
+
+          const btn = document.createElement("button");
+          btn.textContent = "Read more";
+          btn.className = "text-blue-400 hover:underline mt-1 block";
+          btn.dataset.index = i;
+
+          p.after(btn);
+
+          let expanded = false;
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            expanded = !expanded;
+            if (expanded) {
+              p.textContent = fullText;
+              p.classList.add("expanded");
+              btn.textContent = "Read less";
+            } else {
+              p.textContent = truncated;
+              p.classList.remove("expanded");
+              btn.textContent = "Read more";
+            }
+          });
+        } else {
+          p.textContent = fullText;
+        }
+      });
+    </script>
+  </body>
+</html>

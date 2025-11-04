@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <!-- we added action = "/get-data" to the form, this is the url to which the form will be submitted and this is the url to which the data will be sent and this is how we handle the form -->
+     <!-- we added method = "post" to the form, this is the method to use to submit the form -->
+    <form action="/get-data" method="post" style="flex-direction: column ; display: flex ; width: 200px ; gap: 10px ;">
+      <input type="text" id="name" name="name" placeholder="Name" />
+      <input type="email" id="email" name="email" placeholder="Email" required />
+      <input type="password" id="password" name="password" placeholder="Password" required />
+      <button type="submit">Submit</button>
+    </form>
+    <script src="/index.js"></script>
+  </body>
+</html>

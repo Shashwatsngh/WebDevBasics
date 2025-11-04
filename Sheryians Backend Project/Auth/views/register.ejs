@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div class="p-10 min-h-screen bg-zinc-900 text-white">
+      <h1 class="text-2xl font-bold">Register</h1>
+      <form class = "flex flex-col gap-2 w-64 mt-5" action="/register" method="post">
+        <input class = "bg-zinc-600 p-2 rounded" type="text" name="email" placeholder="email" />
+        <input class = "bg-zinc-600 p-2 rounded" type="password" name="password" placeholder="Password" />
+        <button class= "bg-blue-500 p-2 rounded" type="submit">Register</button>
+      </form>
+      <p class="mt-5">Already have an account? <a class="text-blue-500" href="/login">Login</a></p>
+    </div>
+  </body>
+</html>

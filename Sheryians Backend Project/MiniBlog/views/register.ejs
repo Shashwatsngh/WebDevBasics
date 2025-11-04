@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EchoSpace - Create Your Account</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div class="bg-zinc-900 min-h-screen text-white p-10">
+      <div class="flex items-center gap-3 mb-5 text-3xl font-bold">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="64"
+          height="64"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="lucide lucide-message-circle-more-icon lucide-message-circle-more"
+        >
+          <path
+            d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+          />
+          <path d="M8 12h.01" />
+          <path d="M12 12h.01" />
+          <path d="M16 12h.01" />
+        </svg>
+        EchoSpace
+      </div>
+      <h1 class="text-2xl font-bold mb-5">Register</h1>
+      <form class="flex flex-col gap-4" action="/register" method="POST">
+        <input
+          class="bg-zinc-700 w-64 p-2 rounded-md"
+          type="text"
+          name="username"
+          placeholder="Username"
+          required
+        />
+        <input
+          class="bg-zinc-700 w-64 p-2 rounded-md"
+          type="email"
+          name="email"
+          placeholder="Email"
+          required
+        />
+        <input
+          type="url"
+          name="image"
+          placeholder="Profile Image URL"
+          class="bg-zinc-700 w-64 p-2 rounded-md"
+        />
+        <input
+          class="bg-zinc-700 w-64 p-2 rounded-md"
+          type="password"
+          name="password"
+          placeholder="Password"
+          required
+        />
+        <label class="font-semibold gap-2">Profile Visibility:</label>
+        <div class="flex gap-4">
+          <label class="flex items-center">
+            <input type="radio" name="visibility" value="public" class="bg-zinc-700  p-2 rounded-md m-2" checked /> Public
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="visibility" value="private" class="bg-zinc-700  p-2 rounded-md m-2  " /> Private
+          </label>
+
+        </div>
+        <button class="bg-blue-500 w-64 p-2 rounded" type="submit">
+          Register
+        </button>
+      </form>
+      <% if (error) { %>
+      <div class="text-red-600 mt-2 text-sm font-semibold flex flex-wrap w-64">
+        <%= error %>
+      </div>
+      <% } %>
+
+      <a href="/login" class="text-blue-400 mt-4 inline-block"
+        >Already have an account? Login
+      </a>
+    </div>
+  </body>
+</html>
